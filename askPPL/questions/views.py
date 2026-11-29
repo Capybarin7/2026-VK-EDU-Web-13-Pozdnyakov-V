@@ -12,6 +12,7 @@ QUESTION_LIST = [
         'tags': ['python', 'django'] if i%2 == 0 else ['js', 'go'],
         'answers_count': (i*i)%10,
         'rating': (i*4-i)%10-5,
+        'createdAt': f'{i}m',
     } for i in range(30)
 ]
 
@@ -42,6 +43,7 @@ def question_detail(request, question_id):
             'text': f'Ответ {i} на вопрос "{question["title"]}"',
             'is_correct': i % 3 == 0,
             'rating': (i*4-i)%10-5,
+            'createdAt': f'{i}m',
         } for i in range(question['answers_count'])
     ]
     page_obj = paginate(answers, request, per_page=5)
