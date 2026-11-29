@@ -17,7 +17,7 @@
                         <a href="{% url 'tag' t.name %}">{{ t.name }}</a>
                         {% endfor %}
                         </div>
-                                    <small class="text-muted d-block">{{ obj.createdAt|timesince }} ago</small>
+                                    <small class="text-muted d-block">{{ question.createdAt|timesince }} ago</small>
                         </div>
                         <div class="input-group input-group-sm w-auto ms-auto flex-shrink-0">
                             <span class="input-group-text bg-white fw-bold px-2" id="question-like-count-{{ question.id }}">{{question.likes_count}}</span>
