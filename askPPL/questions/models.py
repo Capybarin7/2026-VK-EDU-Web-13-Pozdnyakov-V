@@ -78,8 +78,6 @@ class Answer(models.Model):
         verbose_name_plural = "Ответы"
     def __str__(self):
         return f"Ответ #{self.id} от {self.author.user.username}"
-    def likes_count(self):
-        return self.answer_like.count()
     def has_like(self, user: User):
         from questions.models import AnswerLike
         if not user.is_authenticated: return False
