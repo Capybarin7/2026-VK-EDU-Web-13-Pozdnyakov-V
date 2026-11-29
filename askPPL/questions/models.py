@@ -6,7 +6,7 @@ import uuid
 # Create your models here.
 
 def avatar_upload_path(instance, filename):
-    ext = os.path.splitext(filename)
+    _, ext = os.path.splitext(filename)
     return f"images/{uuid.uuid4()}{ext}"
 
 class QuestionManager(models.Manager):
