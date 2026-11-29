@@ -10,6 +10,7 @@
                             <input type="checkbox" id="subscribe{{ obj.id }}" name="subscribe" {% if obj.is_correct %}checked{% endif %} disabled>
                             <label for="subscribe{{ obj.id }}">Correct!</label>
                         </div>
+                          <small class="text-muted d-block">{{ obj.createdAt }} ago</small>
                         </div>
                         <div class="input-group input-group-sm w-auto ms-auto">
                             <span class="input-group-text bg-white fw-bold px-2">{{ obj.rating }}</span>
