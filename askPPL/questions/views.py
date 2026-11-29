@@ -35,7 +35,7 @@ def tag(request, tag_name):
 
 def question_detail(request, question_id):
     question = get_object_or_404(Question.objects.annotate(likes_count=Count('question_like', distinct = True), answers_count=Count('answers', distinct = True)), id=question_id)
-    answers = question.answers.select_related('author').order_by("-createdAt")
+    answers = question.answers.select_related('author').annotate(likes_count=Count('answer_like', distinct=True)).order_by("-createdAt")
     page_obj = paginate(answers, request, per_page=3)
     liked_q = list(QuestionLike.objects.filter(author=request.user.profile).values_list('question_id', flat=True)) if request.user.is_authenticated else []
     liked_a = list(AnswerLike.objects.filter(author=request.user.profile).values_list('answer_id', flat=True)) if request.user.is_authenticated else []
