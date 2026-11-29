@@ -35,11 +35,17 @@
             <form class="newquest">
             <div>
             <label for="message1">Title</label>
-            <textarea id="message1" name="message1" placeholder="Enter title..."></textarea>
+            <span class="d-block w-100">
+                <textarea id="message1" name="message1" class="form-control" maxlength="100" placeholder="Enter title..."></textarea>
+                <div class="form-text d-block">Maximum 100 characters.</div>
+            </span>
             </div>
             <div>
             <label for="message2">Text</label>
-            <textarea id="message2" name="message2" placeholder="Enter text..."></textarea>
+            <span class="d-block w-100">
+                <textarea id="message2" name="text" class="form-control" rows="5" maxlength="3000" placeholder="Enter text..."></textarea>
+                <small class="form-text d-block">Maximum 3000 characters.</small>
+            </span>
             </div>
             <div>
             <label for="message3">Tags</label>
