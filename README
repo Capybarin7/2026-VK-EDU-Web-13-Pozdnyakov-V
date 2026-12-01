@@ -58,18 +58,19 @@
 
 1. Убедитесь, что установлен и запущен Docker Desktop.
 2. Убедитесь, что в корне проекта есть файл .env.docker с настройками для Docker-сети (хосты db, redis, centrifugo, maildev).
-3. Соберите и запустите все контейнеры (db, redis, web, celery_worker, celery_beat, centrifugo, maildev):
+3. Перейдите в директорию проекта (где находится docker-compose.yml): cd askPPL\
+4. Соберите и запустите все контейнеры (db, redis, web, celery_worker, celery_beat, centrifugo, maildev):
    docker compose up --build -d
 
-4. Примените миграции внутри контейнера:
+5. Примените миграции внутри контейнера:
    docker compose exec web python manage.py migrate
 
-5. (Опционально) Наполните базу тестовыми данными через Docker:
+6. (Опционально) Наполните базу тестовыми данными через Docker:
    docker compose exec web python manage.py fill_db 10
 
-6. Откройте в браузере:
+7. Откройте в браузере:
    - Сайт: http://localhost:8000
    - Веб-интерфейс почты (Maildev): http://localhost:1080
 
-7. Для остановки контейнеров (данные в БД сохранятся благодаря volume):
+8. Для остановки контейнеров (данные в БД сохранятся благодаря volume):
    docker compose down
