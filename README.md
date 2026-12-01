@@ -17,6 +17,6 @@
 
 ## Запуск через Docker Compose
 
-1. Перейдите в директорию проекта (где находится docker-compose.yml): cd askPPL
+1. Перейдите в директорию проекта (где находится docker-compose.yml): cd askPPL\
 2. Выполните команду: docker compose up --build
 3. Откройте в браузере: http://127.0.0.1:8000
