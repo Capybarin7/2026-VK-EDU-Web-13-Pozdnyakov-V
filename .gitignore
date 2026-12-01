@@ -6,7 +6,9 @@ __pycache__/
 
 db.sqlite3
 *.sqlite3
-media/
+media/*
+!media/images/
+!media/images/default.png
 
 .idea/
 .vscode/
