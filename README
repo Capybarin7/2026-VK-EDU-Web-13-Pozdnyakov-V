@@ -1,15 +1,36 @@
 ## Локальный запуск
 
-1. Убедитесь, что на компьютере установлен и запущен PostgreSQL.
-2. Создайте файл .env.local (скопируйте содержимое из .env.example) и укажите реальные данные для подключения к вашей локальной БД:
+1. Убедитесь, что на компьютере установлен и запущен PostgreSQL, а также подняты вспомогательные сервисы (Redis, Centrifugo, Maildev) через Docker:
+   docker compose up -d redis centrifugo maildev
+
+2. Перейдите в директорию проекта и создайте файл .env.local (скопируйте содержимое из .env.example) и укажите реальные данные для подключения:
+   cd askPPL\
+
    SECRET_KEY=ваш_секретный_ключ
    DEBUG=True
    ALLOWED_HOSTS=localhost,127.0.0.1
+
    DB_NAME=askppl_db
    DB_USER=ваш_пользователь_pg
    DB_PASSWORD=ваш_пароль_pg
    DB_HOST=localhost
    DB_PORT=5432
+
+   REDIS_HOST=localhost
+   REDIS_PORT=6379
+   REDIS_CACHE_DB=0
+   REDIS_BROKER_DB=1
+   REDIS_BEAT_DB=2
+
+   CENTRIFUGO_URL=http://localhost:8001
+   CENTRIFUGO_WS_URL=ws://localhost:8001/connection/websocket
+   CENTRIFUGO_API_KEY=askppl-super-secret-api-key
+   CENTRIFUGO_TOKEN_SECRET=askppl-super-secret-jwt-key
+
+   EMAIL_HOST=localhost
+   EMAIL_PORT=1025
+   EMAIL_USE_TLS=False
+   DEFAULT_FROM_EMAIL=noreply@askppl.ru
 
 3. Создайте и активируйте виртуальное окружение:
    python -m venv .venv
@@ -24,24 +45,31 @@
 6. (Опционально) Наполните базу тестовыми данными:
    python manage.py fill_db 10
 
-7. Запустите сервер:
+7. Запустите веб-сервер и фоновые процессы Celery (в отдельных терминалах):
    python manage.py runserver
+   celery -A askPPL worker --loglevel=info --pool=solo
+   celery -A askPPL beat --loglevel=info
 
-8. Откройте в браузере: http://127.0.0.1:8000
+8. Откройте в браузере:
+   - Сайт: http://127.0.0.1:8000
+   - Веб-интерфейс почты (Maildev): http://127.0.0.1:1080
 
 ## Запуск через Docker Compose
 
 1. Убедитесь, что установлен и запущен Docker Desktop.
-2. Соберите и запустите контейнеры:
+2. Убедитесь, что в корне проекта есть файл .env.docker с настройками для Docker-сети (хосты db, redis, centrifugo, maildev).
+3. Соберите и запустите все контейнеры (db, redis, web, celery_worker, celery_beat, centrifugo, maildev):
    docker compose up --build -d
 
-3. Примените миграции внутри контейнера:
+4. Примените миграции внутри контейнера:
    docker compose exec web python manage.py migrate
 
-4. (Опционально) Наполните базу тестовыми данными через Docker:
+5. (Опционально) Наполните базу тестовыми данными через Docker:
    docker compose exec web python manage.py fill_db 10
 
-5. Откройте в браузере: http://127.0.0.1:8000
+6. Откройте в браузере:
+   - Сайт: http://localhost:8000
+   - Веб-интерфейс почты (Maildev): http://localhost:1080
 
-6. Для остановки контейнеров (данные в БД сохранятся благодаря volume):
+7. Для остановки контейнеров (данные в БД сохранятся благодаря volume):
    docker compose down

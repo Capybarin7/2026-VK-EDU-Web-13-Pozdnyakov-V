@@ -12,4 +12,5 @@ urlpatterns = [
     path('question/<int:question_id>/unlike/', views.unlike_question, name='unlike_question'),
     path('answer/<int:answer_id>/like/', views.like_answer, name='like_answer'),
     path('answer/<int:answer_id>/unlike/', views.unlike_answer, name='unlike_answer'),
+    path('search/suggestions/', views.search_suggestions, name='search_suggestions'),
 ]

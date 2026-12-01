@@ -3,10 +3,12 @@ from django.contrib.auth.models import User
 from django.urls import reverse
 import os
 import uuid
+from django.contrib.postgres.indexes import GinIndex
+from django.contrib.postgres.search import SearchVector
 # Create your models here.
 
 def avatar_upload_path(instance, filename):
-    ext = os.path.splitext(filename)
+    _, ext = os.path.splitext(filename)
     return f"images/{uuid.uuid4()}{ext}"
 
 class QuestionManager(models.Manager):
@@ -38,6 +40,7 @@ class Tag(models.Model):
     def __str__(self):
         return self.name
 
+
 class Question(models.Model):
     name = models.CharField(max_length=100, verbose_name="Заголовок")
     text = models.TextField(max_length=300, verbose_name="Описание")
@@ -48,6 +51,11 @@ class Question(models.Model):
     class Meta:
         verbose_name = "Вопрос"
         verbose_name_plural = "Вопросы"
+        indexes = [
+            GinIndex(
+                SearchVector('name', 'text', config='english'),
+                name='question_fts_gin_idx',)
+        ]
     def __str__(self):
         return self.name
     def get_absolute_url(self):
@@ -78,8 +86,6 @@ class Answer(models.Model):
         verbose_name_plural = "Ответы"
     def __str__(self):
         return f"Ответ #{self.id} от {self.author.user.username}"
-    def likes_count(self):
-        return self.answer_like.count()
     def has_like(self, user: User):
         from questions.models import AnswerLike
         if not user.is_authenticated: return False

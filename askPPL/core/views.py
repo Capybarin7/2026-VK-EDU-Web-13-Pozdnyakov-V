@@ -3,7 +3,6 @@ from django.contrib.auth import login as auth_login, logout as auth_logout
 from django.contrib.auth.decorators import login_required
 from django.utils.http import url_has_allowed_host_and_scheme
 from .forms import CustomLoginForm, CustomSignupForm, CustomProfileForm
-from django.http import HttpResponse
 # Create your views here.
 
 @login_required

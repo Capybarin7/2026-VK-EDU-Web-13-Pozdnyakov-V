@@ -12,9 +12,10 @@
     <body>
         <header class="header">    
             <a href="{% url 'index' %}" class="display-4 fw-bold">AskPPL</a>
-            <form class="input-group overflow-hidden rounded my-search-group">
-                <input type="search" name="q" class="form-control border-end-0" placeholder="🔍 Search" aria-label="Search">
+            <form class="input-group rounded my-search-group position-relative">
+                <input type="search" id="header-search-input" name="q" class="form-control border-end-0" placeholder="🔍 Search" aria-label="Search" autocomplete="off">
                 <button type="submit" class="btn btn-success">Find</button>
+                <div id="search-suggestions-dropdown" class="list-group position-absolute top-100 start-0 w-100 shadow mt-1 d-none" style="z-index: 1050;"></div>
             </form>
             <div class="d-flex align-items-center gap-3">
                 {% if user.is_authenticated %}
@@ -46,27 +47,21 @@
             <section>
                 <h3 class="titletegs">Popular tags</h3>
                 <div class="teglist">
-                <a href="{% url 'tag' 'python' %}">Python</a>
-                    <a href="{% url 'tag' 'django' %}">Django</a>
-                    <a href="{% url 'tag' 'js' %}">JS</a>
-                    <a href="{% url 'tag' 'html' %}">HTML</a>
-                    <a href="{% url 'tag' 'css' %}">CSS</a>
-                    <a href="{% url 'tag' 'go' %}">GO</a>
+                    {% for tag in popular_tags %}
+                        <a href="{% url 'tag' tag.name %}">{{ tag.name }}</a>
+                    {% empty %}
+                        <span class="text-muted">No tags yet</span>
+                    {% endfor %}
                 </div>
             </section>
             <section>
                 <h3>Best Members</h3>
                 <ul class="BestMem">
-                    <li><a href="#">Mr. Freeman</a></li>
-                    <li><a href="#">PixelGuru</a></li>
-                    <li><a href="#">Pirate</a></li>
-                    <li><a href="#">V.Pupkin</a></li>
-                    <li><a href="#">Kokos</a></li>
-                    <li><a href="#">Capybara</a></li>
-                    <li><a href="#">Neo3000</a></li>
-                    <li><a href="#">Anonim</a></li>
-                    <li><a href="#">King2007</a></li>
-                    <li><a href="#">BossCat</a></li>
+                    {% for profile in best_users %}
+                        <li><a href="#">{{ profile.nickname|default:profile.user.username }}</a></li>
+                    {% empty %}
+                        <li class="text-muted">No members yet</li>
+                    {% endfor %}
                 </ul>  
             </section>
         </aside>
@@ -142,6 +137,52 @@
                         });
                     }
                 });
+        }
+
+
+
+
+
+        const searchInput = document.getElementById('header-search-input');
+        const suggestionsDropdown = document.getElementById('search-suggestions-dropdown');
+        let searchDebounceTimer = null;
+        if (searchInput && suggestionsDropdown) {
+            searchInput.addEventListener('input', function () {
+                const query = this.value.trim();
+                clearTimeout(searchDebounceTimer);
+                if (query.length < 2) {
+                    suggestionsDropdown.innerHTML = '';
+                    suggestionsDropdown.classList.add('d-none');
+                    return;
+                }
+                searchDebounceTimer = setTimeout(async function () {
+                    try {
+                        const response = await fetch(`/search/suggestions/?q=${encodeURIComponent(query)}`);
+                        if (!response.ok) return;
+                        const data = await response.json();
+                        suggestionsDropdown.innerHTML = '';
+                        if (data.results.length === 0) {
+                            suggestionsDropdown.innerHTML = '<div class="list-group-item text-muted small">No results found</div>';
+                        } else {
+                            data.results.forEach(item => {
+                                const link = document.createElement('a');
+                                link.href = item.url;
+                                link.className = 'list-group-item list-group-item-action text-truncate';
+                                link.textContent = item.title;
+                                suggestionsDropdown.appendChild(link);
+                            });
+                        }
+                        suggestionsDropdown.classList.remove('d-none');
+                    } catch (error) {
+                        console.error('Search suggestions error:', error);
+                    }
+                }, 400);
+            });
+            document.addEventListener('click', function (e) {
+                if (!searchInput.contains(e.target) && !suggestionsDropdown.contains(e.target)) {
+                    suggestionsDropdown.classList.add('d-none');
+                }
+            });
         }
 </script>
     </body>

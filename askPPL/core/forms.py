@@ -1,5 +1,4 @@
 from django import forms
-import os
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.models import User
 from questions.models import Profile
