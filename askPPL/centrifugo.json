@@ -1,0 +1,11 @@
+{
+  "token_hmac_secret_key": "askppl-super-secret-jwt-key",
+  "api_key": "askppl-super-secret-api-key",
+  "allowed_origins": ["*"],
+  "namespaces": [
+    {
+      "name": "questions",
+      "allow_subscribe_for_client": true
+    }
+  ]
+}
