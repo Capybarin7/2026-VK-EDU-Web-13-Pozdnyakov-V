@@ -8,7 +8,7 @@
 
    SECRET_KEY=ваш_секретный_ключ
    DEBUG=True
-   ALLOWED_HOSTS=localhost,127.0.0.1
+   ALLOWED_HOSTS=localhost,127.0.0.1, web
 
    DB_NAME=askppl_db
    DB_USER=ваш_пользователь_pg
