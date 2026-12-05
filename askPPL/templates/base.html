@@ -56,9 +56,9 @@
             </section>
             <section>
                 <h3>Best Members</h3>
-                <ul class="BestMem">
+                <ul class="BestMem list-group gap-1">
                     {% for profile in best_users %}
-                        <li><a href="#">{{ profile.nickname|default:profile.user.username }}</a></li>
+                        <li>{{ profile.nickname|default:profile.user.username }}</li>
                     {% empty %}
                         <li class="text-muted">No members yet</li>
                     {% endfor %}
